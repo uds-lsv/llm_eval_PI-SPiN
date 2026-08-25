@@ -18,7 +18,7 @@ Use the following steps for reproducing our evaluation results:
 
 ---
 #### Prompt-and-Select
-`` bash multi_step_exec.sh`` with ``scripts/paraphrase_generation_pas.sh`` in step 1.
+`` bash scripts/multi_step_exec.sh`` with ``scripts/paraphrase_generation_pas.sh`` in step 1.
 
 ---
 #### Evaluate LLM
