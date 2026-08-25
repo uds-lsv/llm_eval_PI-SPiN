@@ -1,0 +1,67 @@
+# ============================================================
+# requirements.txt  —  llm_eval_PI-SPiN
+# "Human Speech Perception in Noise: Can Large Language Models
+#  Paraphrase to Improve It?"  —  HuCLLM @ ACL 2024
+#  Chingacham, Zhang, Demberg, Klakow
+#
+# Recommended: Python 3.9–3.10 in a fresh virtual environment.
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+# ============================================================
+
+# ---- Core scientific / data ----
+numpy
+pandas
+scipy
+matplotlib
+
+# ---- NLP / LLM ----
+openai==0.28.1         # code uses openai.ChatCompletion.create (legacy 0.x API); NOT compatible with openai>=1.0
+datasets               # HuggingFace datasets — load_dataset
+evaluate               # HuggingFace evaluate — metric loading (from evaluate import load)
+nltk                   # tokenization + WordNet lemmatizer
+                       #   after install run: python -m nltk.downloader punkt wordnet omw-1.4
+num2words
+tenacity               # exponential-backoff retry wrapper around API calls
+
+# ---- Phonetics / pronunciation ----
+g2p_en                 # grapheme-to-phoneme conversion
+pyphonetics            # RefinedSoundex
+python-Levenshtein     # provides the `Levenshtein` module (setratio, distance)
+
+# ---- Speech / audio ----
+torch
+torchaudio             # install a version matching your torch build
+speechbrain==0.5.16    # code uses speechbrain.pretrained (Tacotron2, HIFIGAN);
+                       #   this path was renamed to speechbrain.inference in >=1.0, so pin <1.0
+soundfile              # audio read/write — needs the libsndfile system library
+                       #   (e.g. `apt-get install libsndfile1` or `conda install -c conda-forge libsndfile`)
+
+# ---- Debugging (imported in some scripts; optional at runtime) ----
+ipdb
+
+# ============================================================
+# Internal Saarland University (LSV) packages — NOT on PyPI
+# ------------------------------------------------------------
+# The scripts import three lab-internal packages that cannot be
+# installed from PyPI. They must be obtained from the LSV group
+# or installed from source. Do NOT `pip install` the bare names
+# below from PyPI — replace the placeholder URLs with the real
+# repository locations before installing.
+#
+#   sfba4          used by: scripts/get_para_metrics.py, scripts/plot_metrics.py
+#                  provides: sfba4.utils.causalLM, sfba4.utils.plotGraphs
+#
+#   phonemes2stoi  used by: scripts/get_para_metrics.py
+#                  provides: phonemes2stoi.seq2regression_test.predict_scores
+#
+#   sent_comp      used by: scripts/utils/get_stoi.py
+#                  provides: sent_comp.get_features
+#
+# Once you have their source locations, install them via git, e.g.:
+#   pip install git+ssh://git@github.com/uds-lsv/sfba4.git#egg=sfba4
+#   pip install git+ssh://git@github.com/uds-lsv/phonemes2stoi.git#egg=phonemes2stoi
+#   pip install git+ssh://git@github.com/uds-lsv/sent_comp.git#egg=sent_comp
+# ...or from a local checkout:
+#   pip install -e /path/to/sfba4
+# ============================================================
